@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EvilShop - Ultimate Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Orbitron', sans-serif; margin: 0; padding: 20px;
+            background: #0a0a0a; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            color: white; display: flex; flex-direction: column; align-items: center;
+        }
+        
+        /* --- MONITORING CAMERA (LIVE) --- */
+        .camera-container {
+            width: 90%; max-width: 400px; background: #111; border: 2px solid #ff4d4d;
+            border-radius: 15px; overflow: hidden; margin-bottom: 25px; position: relative;
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.3);
+        }
+        #videoFeed { width: 100%; height: auto; display: block; filter: grayscale(1) brightness(1.2) contrast(1.2); }
+        .cam-overlay {
+            position: absolute; top: 10px; left: 10px; color: #ff4d4d; font-size: 10px;
+            text-transform: uppercase; letter-spacing: 2px; z-index: 5;
+        }
+        .scan-line {
+            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(255, 77, 77, 0.8); box-shadow: 0 0 10px #ff4d4d;
+            animation: scan 3s linear infinite; z-index: 4;
+        }
+        @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+
+        /* --- UI ELEMENTS --- */
+        .cart-icon {
+            position: fixed; top: 20px; right: 20px; background: #ff4d4d; color: black;
+            padding: 15px; border-radius: 50%; cursor: pointer; z-index: 1000;
+            box-shadow: 0 0 15px #ff4d4d; font-weight: bold;
+        }
+        .side-cart {
+            position: fixed; right: -350px; top: 0; width: 320px; height: 100%;
+            background: #111; border-left: 2px solid #ff4d4d; transition: 0.4s;
+            z-index: 1001; padding: 20px; box-shadow: -10px 0 20px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column;
+        }
+        .side-cart.active { right: 0; }
+        #cartItemsList { flex-grow: 1; overflow-y: auto; margin-top: 20px; }
+        .cart-item { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding: 10px 0; font-size: 14px; }
+        
+        .header-table { width: 90%; background: rgba(255, 0, 0, 0.05); border-radius: 15px; padding: 20px; margin-bottom: 25px; border: 2px solid #ff4d4d; text-align: center; }
+        nav { width: 90%; display: flex; gap: 15px; margin-bottom: 40px; }
+        nav a { flex: 1; text-align: center; padding: 18px; text-decoration: none; color: white; border-radius: 8px; background: #111; border: 1px solid #333; transition: 0.4s; text-transform: uppercase; font-size: 12px; }
+        nav a:hover { background: #ff4d4d; transform: scale(1.05); color: black; }
+        
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width: 90%; }
+        .product-card { background: #1a1a1a; border-radius: 20px; text-align: center; overflow: hidden; border: 1px solid #333; transition: 0.4s; }
+        .product-card:hover { border-color: #ff4d4d; transform: translateY(-10px); }
+        .product-card img { width: 100%; height: 250px; object-fit: cover; border-bottom: 2px solid #ff4d4d; }
+        .product-info { padding: 20px; }
+        .price { color: #ff4d4d; font-size: 1.8rem; font-weight: bold; margin: 15px 0; display: block; }
+        .buy-btn { width: 100%; background: transparent; color: #ff4d4d; padding: 12px; border-radius: 8px; border: 2px solid #ff4d4d; cursor: pointer; font-family: inherit; font-weight: bold; transition: 0.3s; }
+        .buy-btn:hover { background: #ff4d4d; color: #000; }
+    </style>
+</head>
+<body>
+
+    <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+
+    <div id="sideCart" class="side-cart">
+        <h2 style="color: #ff4d4d; border-bottom: 2px solid #333; padding-bottom: 10px;">VOTRE PANIER</h2>
+        <div id="cartItemsList"></div>
+        <div style="padding-top: 20px; border-top: 2px solid #333;">
+            <h3 style="display:flex; justify-content:space-between;">TOTAL: <span><span id="cartTotal">0</span> dh</span></h3>
+            <div style="display:flex; gap:10px;">
+                <button onclick="toggleCart()" style="flex:1; padding:10px; background:#333; color:white; border:none; cursor:pointer; border-radius:4px;">FERMER</button>
+                <button onclick="goToPayment()" style="flex:1; background:#ff4d4d; color:black; padding:10px; border:none; font-weight:bold; cursor:pointer; border-radius:4px;">PAYER</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-table">
+        <h1 style="margin:0; color:#ff4d4d;">EVILSHOP WAREHOUSE</h1>
+    </header>
+
+    <div class="camera-container">
+        <div class="cam-overlay">● TEST YOUR DEVICE - LIVE</div>
+        <div class="scan-line"></div>
+        <video id="videoFeed" autoplay playsinline></video>
+    </div>
+
+    <nav>
+        <a href="INDEX.html">Home</a>
+        <a href="GALERIE.html" style="background: #ff4d4d; color: black;">Stock</a>
+        <a href="CONTACT.html">Support</a>
+    </nav>
+
+    <div class="gallery-grid">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="Setup">
+            <div class="product-info"><h3>Station Evil-Elite v1</h3><span class="price">25,900 dh</span>
+            <button class="buy-btn" onclick="addToCart('Station Evil-Elite v1', 25900)">AJOUTER AU PANIER</button></div>
+        </div>
+
+        <div class="product-card">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISERISExMWFhIVGBcVGBcYFRYWFxUVFhUWFxoYFRcaHSohGhslGxgWITEhJSsuLi4uFx82ODMtNygtLisBCgoKDQ0OFQ8PFS0dFR0tKy0rLS0rLSsrLSsrKy0uLCstLTctLTArLS0rLS0rKysrNystKysrKy0rKy03Li4rK//AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAQUBAQAAAAAAAAAAAAAABAMFBgcIAgH/xABIEAACAQIDBAcFBQQHBgcAAAABAgADEQQSIQUxUWEGBxMiQXGBMpGhscEjQlJichSCstEIM2OSosLwFURzg8PhFyRDU4Sz0v/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABcRAQEBAQAAAAAAAAAAAAAAAAARAQL/2gAMAwEAAhEDEQA/AN4xEQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAgttfDjEDCmqn7QVzinmGcrrrb0J9DJ0071rU3w21cJjKejVEFj4dpQe+v6lqKLcAZtjZePTEUadZPYqKGHK43HmN3pAlREQEREBERAREQEREBERAREQEREBESDtna1DCUWr16gp013k31J3BQNWY+AGpgTomqcd12UASKOEqvwNR0pg8+7nNpZsZ1yYxv6qhQQfmz1D77qPhA3fE51xnWTtSp/vOQcEp01+JUt8ZZMXt/F1f6zFV25GtUt/dvaB05i9oUaQvVq06Y4u6r8zLFjOsDZlL2sZTb/h5qv/1gzm3KL3sL8Z9vA35U62dmg6NVbmKTD+KxmSdH+k2Exqk4eqHK+0tirr+pGAIHPcZy/eeqNdkOZWKsPEGxgdY1K6L7TKPMgTGsT09waV6mHGd3p2DFApS7LmADFgCSOHjOel2xXclQ3fXeOI/EvLjwn3Ye1nSrUJALEoTcneoYfX4QNx9bqridlUsZTv8AY1adUXFjlcmkwI5FwT+mS+p3aBfC1aRP9VUuvJKozge/NIGB6R4KvsXEYetVFNxQqo6m2Ylg2VqQPt94rYDW9gecTqAxAejibnvjsgRyHafUkeggbZiIgIiICIiAiIgIiICIiAiIgIiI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rNmDBGCWAABzHu3Nr2vAppSyqzsiEj7puFFjazXNtPEyWj6qrFN3sKAde8CysBlK6WBDG9+FjL3snoFtWqXzYcIG8aroi3N76KWbx8FmWbM6om318SF09mhTFx/zKl7/ANyQa3bEkMUF76kWUAezcEta+/nPODoYnEVLUULm1soVqzKSfaJFyNLb7DSb22d1e7Opb6HanjWY1Qf3G7g9FEyWjRVFCooVRuCgADyAga/6D9A3pVBicVowIZKIIOVgAM1RhoSLaKNBvudw2JEShERAREQEREBERAREQEj4/BpWpVKLi6VUamw4q6lSPcTJEQOX+l3Vbj8EzFKbYjDg92pTGY5fDtEGqnid3OYQVtvna8tG1+i+CxVzXw1Kox+8UGf++O98YHH1p9nTOJ6n9kvuoun6ar/5ryhT6mNlg3tWPI1B9Fgc3oxG4keRMueyMHi8S+TD06lVuCIXt+o27o5mdK7P6tdlUdRg6bH+0zVf8Lkr8JlOHoJTUKiqqjcqgKB5AQNEbE6odoV1BxVVKC7yDarU8sqEKPPMfKbO6IdXmC2ec6Kalf8A96rZnXlTAACb/AXPiTMtiAnwi8+xA8qgAsAAOFtPdPURAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQERED/9k=" alt="Webcam">
+            <div class="product-info">
+                <h3>Caméra Evil-Eye 4K</h3>
+                <span class="price">1,200 dh</span>
+                <button class="buy-btn" onclick="addToCart('Caméra Evil-Eye 4K', 1200)">AJOUTER AU PANIER</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600" alt="Laptop">
+            <div class="product-info"><h3>Laptop Razer Demon</h3><span class="price">18,500 dh</span>
+            <button class="buy-btn" onclick="addToCart('Laptop Razer Demon', 18500)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600" alt="Mouse">
+            <div class="product-info"><h3>Souris Blood-Red RGB</h3><span class="price">650 dh</span>
+            <button class="buy-btn" onclick="addToCart('Souris Blood-Red RGB', 650)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600" alt="Monitor">
+            <div class="product-info"><h3>Écran Incurvé 360Hz</h3><span class="price">6,200 dh</span>
+            <button class="buy-btn" onclick="addToCart('Écran Incurvé 360Hz', 6200)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://www.ergospace.eu/cdn/shop/files/GamingErgonomicChairTHRONE-ErgoSpace_3.webp?width=600" alt="Chair">
+            <div class="product-info"><h3>Trône Evil-Gamer</h3><span class="price">3,400 dh</span>
+            <button class="buy-btn" onclick="addToCart('Trône Evil-Gamer', 3400)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600" alt="GPU">
+            <div class="product-info"><h3>RTX 5090 Beast</h3><span class="price">22,000 dh</span>
+            <button class="buy-btn" onclick="addToCart('RTX 5090 Beast', 22000)">AJOUTER AU PANIER</button></div>
+        </div>
+    </div>
+
+    <script>
+        // INIT LIVE CAMERA
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                document.getElementById('videoFeed').srcObject = stream;
+            } catch (err) {
+                console.log("Caméra non accessible");
+            }
+        }
+        window.onload = initCamera;
+
+        // CART LOGIC
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() { document.getElementById('sideCart').classList.toggle('active'); }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateUI();
+            localStorage.setItem('cartTotal', total);
+            document.getElementById('sideCart').classList.add('active');
+        }
+
+        function updateUI() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = '';
+            cart.forEach(item => {
+                list.innerHTML += `<div class="cart-item"><span>${item.name}</span><span style="color:#ff4d4d; font-weight:bold;">${item.price.toLocaleString()} dh</span></div>`;
+            });
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cartTotal').innerText = total.toLocaleString();
+        }
+
+        function goToPayment() {
+            if(total > 0) { window.location.href = "PAYMENT.html"; }
+            else { alert("Votre panier est vide !"); }
+        }
+    </script>
+</body>
+</html>
