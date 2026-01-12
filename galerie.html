@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EvilShop - Ultimate Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Orbitron', sans-serif; margin: 0; padding: 20px;
+            background: #0a0a0a; background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            color: white; display: flex; flex-direction: column; align-items: center;
+        }
+        
+        /* --- MONITORING CAMERA (LIVE) --- */
+        .camera-container {
+            width: 90%; max-width: 400px; background: #111; border: 2px solid #ff4d4d;
+            border-radius: 15px; overflow: hidden; margin-bottom: 25px; position: relative;
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.3);
+        }
+        #videoFeed { width: 100%; height: auto; display: block; filter: grayscale(1) brightness(1.2) contrast(1.2); }
+        .cam-overlay {
+            position: absolute; top: 10px; left: 10px; color: #ff4d4d; font-size: 10px;
+            text-transform: uppercase; letter-spacing: 2px; z-index: 5;
+        }
+        .scan-line {
+            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(255, 77, 77, 0.8); box-shadow: 0 0 10px #ff4d4d;
+            animation: scan 3s linear infinite; z-index: 4;
+        }
+        @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+
+        /* --- UI ELEMENTS --- */
+        .cart-icon {
+            position: fixed; top: 20px; right: 20px; background: #ff4d4d; color: black;
+            padding: 15px; border-radius: 50%; cursor: pointer; z-index: 1000;
+            box-shadow: 0 0 15px #ff4d4d; font-weight: bold;
+        }
+        .side-cart {
+            position: fixed; right: -350px; top: 0; width: 320px; height: 100%;
+            background: #111; border-left: 2px solid #ff4d4d; transition: 0.4s;
+            z-index: 1001; padding: 20px; box-shadow: -10px 0 20px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column;
+        }
+        .side-cart.active { right: 0; }
+        #cartItemsList { flex-grow: 1; overflow-y: auto; margin-top: 20px; }
+        .cart-item { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding: 10px 0; font-size: 14px; }
+        
+        .header-table { width: 90%; background: rgba(255, 0, 0, 0.05); border-radius: 15px; padding: 20px; margin-bottom: 25px; border: 2px solid #ff4d4d; text-align: center; }
+        
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width: 90%; }
+        .product-card { background: #1a1a1a; border-radius: 20px; text-align: center; overflow: hidden; border: 1px solid #333; transition: 0.4s; }
+        .product-card:hover { border-color: #ff4d4d; transform: translateY(-10px); }
+        .product-card img { width: 100%; height: 250px; object-fit: cover; border-bottom: 2px solid #ff4d4d; }
+        .product-info { padding: 20px; }
+        .price { color: #ff4d4d; font-size: 1.8rem; font-weight: bold; margin: 15px 0; display: block; }
+        .buy-btn { width: 100%; background: transparent; color: #ff4d4d; padding: 12px; border-radius: 8px; border: 2px solid #ff4d4d; cursor: pointer; font-family: inherit; font-weight: bold; transition: 0.3s; }
+        .buy-btn:hover { background: #ff4d4d; color: #000; }
+    </style>
+</head>
+<body>
+
+    <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+
+    <div id="sideCart" class="side-cart">
+        <h2 style="color: #ff4d4d; border-bottom: 2px solid #333; padding-bottom: 10px;">VOTRE PANIER</h2>
+        <div id="cartItemsList"></div>
+        <div style="padding-top: 20px; border-top: 2px solid #333;">
+            <h3 style="display:flex; justify-content:space-between;">TOTAL: <span><span id="cartTotal">0</span> dh</span></h3>
+            <div style="display:flex; gap:10px;">
+                <button onclick="toggleCart()" style="flex:1; padding:10px; background:#333; color:white; border:none; cursor:pointer; border-radius:4px;">FERMER</button>
+                <button onclick="goToPayment()" style="flex:1; background:#ff4d4d; color:black; padding:10px; border:none; font-weight:bold; cursor:pointer; border-radius:4px;">PAYER</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-table">
+        <h1 style="margin:0; color:#ff4d4d;">EVILSHOP WAREHOUSE</h1>
+    </header>
+
+    <center>
+        <table border="0" width="85%" cellspacing="8">
+            <tr>
+                <td bgcolor="#2ecc71" align="center" width="20%"><a href="index.html" style="text-decoration:none; color:white;">ACCUEIL</a></td>
+                <td bgcolor="#e74c3c" align="center" width="20%"><a href="apropos.html" style="text-decoration:none; color:white;">À PROPOS</a></td>
+                <td bgcolor="#3498db" align="center" width="20%"><a href="galerie.html" style="text-decoration:none; color:white;">PRODUITS</a></td>
+                <td bgcolor="#f1c40f" align="center" width="20%"><a href="contact.html" style="text-decoration:none; color:black;">CONTACT</a></td>
+                <td bgcolor="#9b59b6" align="center" width="20%"><a href="payment.html" style="text-decoration:none; color:white;">PAYMENT</a></td>
+            </tr>
+        </table>
+    </center>
+
+    <br>
+
+    <div class="camera-container">
+        <div class="cam-overlay">● TEST YOUR DEVICE - LIVE</div>
+        <div class="scan-line"></div>
+        <video id="videoFeed" autoplay playsinline></video>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="Setup">
+            <div class="product-info"><h3>Station Evil-Elite v1</h3><span class="price">25,900 dh</span>
+            <button class="buy-btn" onclick="addToCart('Station Evil-Elite v1', 25900)">AJOUTER AU PANIER</button></div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600" alt="Webcam">
+            <div class="product-info">
+                <h3>Caméra Evil-Eye 4K</h3>
+                <span class="price">1,200 dh</span>
+                <button class="buy-btn" onclick="addToCart('Caméra Evil-Eye 4K', 1200)">AJOUTER AU PANIER</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600" alt="Laptop">
+            <div class="product-info"><h3>Laptop Razer Demon</h3><span class="price">18,500 dh</span>
+            <button class="buy-btn" onclick="addToCart('Laptop Razer Demon', 18500)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600" alt="Mouse">
+            <div class="product-info"><h3>Souris Blood-Red RGB</h3><span class="price">650 dh</span>
+            <button class="buy-btn" onclick="addToCart('Souris Blood-Red RGB', 650)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600" alt="Monitor">
+            <div class="product-info"><h3>Écran Incurvé 360Hz</h3><span class="price">6,200 dh</span>
+            <button class="buy-btn" onclick="addToCart('Écran Incurvé 360Hz', 6200)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://www.ergospace.eu/cdn/shop/files/GamingErgonomicChairTHRONE-ErgoSpace_3.webp?width=600" alt="Chair">
+            <div class="product-info"><h3>Trône Evil-Gamer</h3><span class="price">3,400 dh</span>
+            <button class="buy-btn" onclick="addToCart('Trône Evil-Gamer', 3400)">AJOUTER AU PANIER</button></div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600" alt="GPU">
+            <div class="product-info"><h3>RTX 5090 Beast</h3><span class="price">22,000 dh</span>
+            <button class="buy-btn" onclick="addToCart('RTX 5090 Beast', 22000)">AJOUTER AU PANIER</button></div>
+        </div>
+    </div>
+
+    <script>
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                document.getElementById('videoFeed').srcObject = stream;
+            } catch (err) {
+                console.log("Caméra non accessible");
+            }
+        }
+        window.onload = initCamera;
+
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() { document.getElementById('sideCart').classList.toggle('active'); }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateUI();
+            localStorage.setItem('cartTotal', total);
+            document.getElementById('sideCart').classList.add('active');
+        }
+
+        function updateUI() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = '';
+            cart.forEach(item => {
+                list.innerHTML += `<div class="cart-item"><span>${item.name}</span><span style="color:#ff4d4d; font-weight:bold;">${item.price.toLocaleString()} dh</span></div>`;
+            });
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cartTotal').innerText = total.toLocaleString();
+        }
+
+        function goToPayment() {
+            if(total > 0) { window.location.href = "payment.html"; }
+            else { alert("Votre panier est vide !"); }
+        }
+    </script>
+</body>
+</html>

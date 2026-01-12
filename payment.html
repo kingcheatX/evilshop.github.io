@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EvilShop - Accueil</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; 
+             background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1920&q=80'); 
+             background-size: cover; background-attachment: fixed; background-position: center; color: white;">
+
+    <center>
+        <br>
+        <table width="85%" border="0" cellpadding="20" style="background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(5px);">
+            <tr>
+                <td align="left" width="120">
+                    <img src="logo/logo12.PNG" width="110" alt="Logo EvilShop" style="filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.5));">
+                </td>
+                <td align="left">
+                    <h1 style="font-size: 45px; margin: 0; text-shadow: 3px 3px 6px #000;">EvilShop</h1>
+                    <p style="font-size: 18px; color: #ccc; margin: 5px 0 0 0;">Votre destination Gaming & High-Tech de luxe</p>
+                </td>
+            </tr>
+        </table>
+    </center>
+
+    <br>
+
+    <center>
+        <table border="0" width="85%" cellspacing="8">
+            <tr>
+                <td bgcolor="#2ecc71" align="center" width="20%" style="height: 60px; border-radius: 8px; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);">
+                    <b><a href="index.html" style="text-decoration: none; color: white; font-size: 18px;">ACCUEIL</a></b>
+                </td>
+                <td bgcolor="#e74c3c" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);">
+                    <b><a href="apropos.html" style="text-decoration: none; color: white; font-size: 18px;">À PROPOS</a></b>
+                </td>
+                <td bgcolor="#3498db" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);">
+                    <b><a href="galerie.html" style="text-decoration: none; color: white; font-size: 18px;">PRODUITS</a></b>
+                </td>
+                <td bgcolor="#f1c40f" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);">
+                    <b><a href="contact.html" style="text-decoration: none; color: #222; font-size: 18px;">CONTACT</a></b>
+                </td>
+                <td bgcolor="#9b59b6" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);">
+                    <b><a href="payment.html" style="text-decoration: none; color: white; font-size: 18px;">PAYMENT</a></b>
+                </td>
+            </tr>
+        </table>
+    </center>
+
+    <br>
+
+    <center>
+        <table width="85%" border="0" cellpadding="10">
+            <tr>
+                <td align="center">
+                    <form onsubmit="return executeSearch(event)" style="display: inline-block; width: 60%; position: relative;">
+                        <input type="text" id="search-input" list="products-list" placeholder="Rechercher un produit (ex: RTX, PC...)" 
+                            style="width: 100%; padding: 15px 25px; border-radius: 50px; border: 2px solid #e74c3c; 
+                                   background: rgba(0, 0, 0, 0.7); color: white; font-size: 16px; 
+                                   outline: none; box-shadow: 0 0 15px rgba(231, 76, 60, 0.3);">
+                        
+                        <datalist id="products-list">
+                            <option value="PC Gamer Ultra">
+                            <option value="Nvidia RTX 4090">
+                            <option value="Clavier Mécanique RGB">
+                            <option value="Souris Gaming sans fil">
+                            <option value="Écran 144Hz 4K">
+                            <option value="Casque Audio Surround 7.1">
+                            <option value="Processeur Intel i9">
+                            <option value="Carte Mère ASUS ROG">
+                        </datalist>
+
+                        <button type="submit" style="position: absolute; right: 5px; top: 5px; bottom: 5px; padding: 0 25px; 
+                                border-radius: 40px; border: none; background: #e74c3c; color: white; 
+                                cursor: pointer; font-weight: bold;">RECHERCHER</button>
+                    </form>
+                    <div id="search-msg" style="margin-top: 10px; font-weight: bold; color: #ff4d4d;"></div>
+                </td>
+            </tr>
+        </table>
+    </center>
+
+    <br><br>
+
+    <center>
+        <table width="85%" border="0" cellpadding="40" style="background: rgba(0,0,0,0.4); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+            <tr>
+                <td align="center">
+                    <h2 style="font-size: 35px; margin-bottom: 10px;">Bienvenue chez <span style="color: #e74c3c;">EvilShop</span></h2>
+                    <p style="font-size: 20px; line-height: 1.6; max-width: 800px;">
+                        Découvrez une sélection exclusive de matériel informatique haute performance. 
+                    </p>
+                    <br>
+                    <a href="galerie.html" style="background-color: #e74c3c; color: white; padding: 15px 35px; text-decoration: none; font-weight: bold; border-radius: 50px; font-size: 20px; box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);">
+                        VOIR LE CATALOGUE
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </center>
+
+    <script>
+        function executeSearch(event) {
+            event.preventDefault();
+            
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const msg = document.getElementById('search-msg');
+            
+            const products = {
+                "rtx": "galerie.html",
+                "pc": "galerie.html",
+                "clavier": "galerie.html",
+                "souris": "galerie.html",
+                "écran": "galerie.html",
+                "i9": "galerie.html"
+            };
+
+            if (query === "") {
+                msg.innerText = "Veuillez taper quelque chose !";
+                return false;
+            }
+
+            let found = false;
+            for (let key in products) {
+                if (query.includes(key)) {
+                    msg.style.color = "#2ecc71";
+                    msg.innerText = "Produit trouvé ! Redirection...";
+                    setTimeout(() => {
+                        window.location.href = products[key];
+                    }, 1000);
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                msg.style.color = "#ff4d4d";
+                msg.innerText = "Désolé, ce produit n'est pas disponible.";
+            }
+
+            return false;
+        }
+    </script>
+</body>
+</html>
