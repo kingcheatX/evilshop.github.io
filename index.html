@@ -28,17 +28,20 @@
     <center>
         <table border="0" width="85%" cellspacing="8">
             <tr>
-                <td bgcolor="#2ecc71" align="center" width="25%" style="height: 60px; border-radius: 8px; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);">
-                    <b><a href="INDEX.html" style="text-decoration: none; color: white; font-size: 18px;">ACCUEIL</a></b>
+                <td bgcolor="#2ecc71" align="center" width="20%" style="height: 60px; border-radius: 8px; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);">
+                    <b><a href="index.html" style="text-decoration: none; color: white; font-size: 18px;">ACCUEIL</a></b>
                 </td>
-                <td bgcolor="#e74c3c" align="center" width="25%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);">
-                    <b><a href="APROPOS.html" style="text-decoration: none; color: white; font-size: 18px;">À PROPOS</a></b>
+                <td bgcolor="#e74c3c" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);">
+                    <b><a href="apropos.html" style="text-decoration: none; color: white; font-size: 18px;">À PROPOS</a></b>
                 </td>
-                <td bgcolor="#3498db" align="center" width="25%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);">
-                    <b><a href="GALERIE.html" style="text-decoration: none; color: white; font-size: 18px;">PRODUITS</a></b>
+                <td bgcolor="#3498db" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);">
+                    <b><a href="galerie.html" style="text-decoration: none; color: white; font-size: 18px;">PRODUITS</a></b>
                 </td>
-                <td bgcolor="#f1c40f" align="center" width="25%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);">
-                    <b><a href="CONTACT.html" style="text-decoration: none; color: #222; font-size: 18px;">CONTACT</a></b>
+                <td bgcolor="#f1c40f" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);">
+                    <b><a href="contact.html" style="text-decoration: none; color: #222; font-size: 18px;">CONTACT</a></b>
+                </td>
+                <td bgcolor="#9b59b6" align="center" width="20%" style="border-radius: 8px; box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);">
+                    <b><a href="payment.html" style="text-decoration: none; color: white; font-size: 18px;">PAYMENT</a></b>
                 </td>
             </tr>
         </table>
@@ -88,7 +91,7 @@
                         Découvrez une sélection exclusive de matériel informatique haute performance. 
                     </p>
                     <br>
-                    <a href="GALERIE.html" style="background-color: #e74c3c; color: white; padding: 15px 35px; text-decoration: none; font-weight: bold; border-radius: 50px; font-size: 20px; box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);">
+                    <a href="galerie.html" style="background-color: #e74c3c; color: white; padding: 15px 35px; text-decoration: none; font-weight: bold; border-radius: 50px; font-size: 20px; box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);">
                         VOIR LE CATALOGUE
                     </a>
                 </td>
@@ -98,19 +101,19 @@
 
     <script>
         function executeSearch(event) {
-            event.preventDefault(); // Empêche le rechargement de la page
+            event.preventDefault();
             
             const query = document.getElementById('search-input').value.toLowerCase().trim();
             const msg = document.getElementById('search-msg');
             
-            // Liste simulée de produits et leurs liens
+            // روابط البحث تم تعديلها لتوافق أسماء الملفات بحروف صغيرة
             const products = {
-                "rtx": "GALERIE.html#rtx",
-                "pc": "GALERIE.html#pc",
-                "clavier": "GALERIE.html#clavier",
-                "souris": "GALERIE.html#souris",
-                "écran": "GALERIE.html#ecran",
-                "i9": "GALERIE.html#cpu"
+                "rtx": "galerie.html#rtx",
+                "pc": "galerie.html#pc",
+                "clavier": "galerie.html#clavier",
+                "souris": "galerie.html#souris",
+                "écran": "galerie.html#ecran",
+                "i9": "galerie.html#cpu"
             };
 
             if (query === "") {
@@ -118,7 +121,6 @@
                 return false;
             }
 
-            // Vérification si un mot clé existe dans la recherche
             let found = false;
             for (let key in products) {
                 if (query.includes(key)) {
